@@ -5,3 +5,8 @@ dist
 
 # Ignore the output video from Git but not videos you import into src/.
 out
+
+# Berat & tidak dibutuhkan untuk render PetirTerbang di Colab (tetap ada di laptop)
+.agents/
+public/pc-edit/
+public/android-edit/

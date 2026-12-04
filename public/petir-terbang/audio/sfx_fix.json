@@ -1,0 +1,12 @@
+{
+  "sounds": [
+    {"name": "wind_night", "want": "mountain wind", "sound": "wind/mountain", "dur": 12},
+    {"name": "iron_thud", "want": "heavy drop", "sound": "drop/sack"},
+    {"name": "door_shut", "want": "wooden door closing", "sound": "door/close"},
+    {"name": "sword_clang", "want": "metal impact", "sound": "hit/metal", "seed": 0},
+    {"name": "iron_hit", "want": "metal hit", "sound": "hit/metal", "n": 3, "seed": 1},
+    {"name": "heartbeat", "want": "heartbeat", "sound": "heart/beat", "dur": 6, "seed": 2},
+    {"name": "hammer_swing", "want": "whoosh blade", "sound": "whoosh/blade"},
+    {"name": "run_steps", "want": "running footsteps on gravel, 2 seconds", "sound": "step/gravel", "dur": 2.2, "events": 8}
+  ]
+}

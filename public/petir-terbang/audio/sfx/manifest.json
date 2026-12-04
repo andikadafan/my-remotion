@@ -1,0 +1,144 @@
+{
+ "theme": null,
+ "format": "wav",
+ "formats": [
+  "wav"
+ ],
+ "sounds": [
+  {
+   "name": "wind_night",
+   "file": "wind_night.wav",
+   "files": [
+    "wind_night.wav"
+   ],
+   "sound": "wind/mountain",
+   "dur_s": 12.0,
+   "lufs_max": -30.0,
+   "loop": true,
+   "ok": true
+  },
+  {
+   "name": "iron_thud",
+   "file": "iron_thud.wav",
+   "files": [
+    "iron_thud.wav"
+   ],
+   "sound": "drop/sack",
+   "dur_s": 0.214,
+   "lufs_max": -16.5,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 1,
+    "of": 1,
+    "recording": "recording 1 of 1"
+   }
+  },
+  {
+   "name": "door_shut",
+   "file": "door_shut.wav",
+   "files": [
+    "door_shut.wav"
+   ],
+   "sound": "door/close",
+   "dur_s": 0.567,
+   "lufs_max": -17.6,
+   "loop": false,
+   "ok": true
+  },
+  {
+   "name": "sword_clang",
+   "file": "sword_clang.wav",
+   "files": [
+    "sword_clang.wav"
+   ],
+   "sound": "hit/metal",
+   "dur_s": 0.824,
+   "lufs_max": -14.1,
+   "loop": false,
+   "ok": true
+  },
+  {
+   "name": "iron_hit_1",
+   "file": "iron_hit_1.wav",
+   "files": [
+    "iron_hit_1.wav"
+   ],
+   "sound": "hit/metal",
+   "dur_s": 0.833,
+   "lufs_max": -14.0,
+   "loop": false,
+   "ok": true
+  },
+  {
+   "name": "iron_hit_2",
+   "file": "iron_hit_2.wav",
+   "files": [
+    "iron_hit_2.wav"
+   ],
+   "sound": "hit/metal",
+   "dur_s": 0.799,
+   "lufs_max": -14.0,
+   "loop": false,
+   "ok": true
+  },
+  {
+   "name": "iron_hit_3",
+   "file": "iron_hit_3.wav",
+   "files": [
+    "iron_hit_3.wav"
+   ],
+   "sound": "hit/metal",
+   "dur_s": 0.823,
+   "lufs_max": -14.0,
+   "loop": false,
+   "ok": true
+  },
+  {
+   "name": "heartbeat",
+   "file": "heartbeat.wav",
+   "files": [
+    "heartbeat.wav"
+   ],
+   "sound": "heart/beat",
+   "dur_s": 5.975,
+   "lufs_max": -16.9,
+   "loop": false,
+   "ok": false,
+   "member": {
+    "n": 1,
+    "of": 1,
+    "recording": "recording 1 of 1"
+   }
+  },
+  {
+   "name": "hammer_swing",
+   "file": "hammer_swing.wav",
+   "files": [
+    "hammer_swing.wav"
+   ],
+   "sound": "whoosh/blade",
+   "dur_s": 0.391,
+   "lufs_max": -16.4,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 1,
+    "of": 2,
+    "recording": "recording 1 of 2"
+   }
+  },
+  {
+   "name": "run_steps",
+   "file": "run_steps.wav",
+   "files": [
+    "run_steps.wav"
+   ],
+   "sound": "step/gravel",
+   "dur_s": 2.2,
+   "lufs_max": -14.0,
+   "loop": false,
+   "ok": true
+  }
+ ]
+}

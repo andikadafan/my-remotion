@@ -1,0 +1,73 @@
+{
+  "project": "Kalau Besok Algoritma Sosmed Bisa Ngomong Jujur (B4 Remotion)",
+  "intended_use": "9:16 animated educational storytelling video with user-supplied Indonesian voice-over",
+  "checked_at": "2026-11-28",
+  "tracks": [
+    {
+      "id": "bgm-cipher",
+      "title": "Cipher",
+      "creator": "Kevin MacLeod (incompetech.com)",
+      "source_url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100840",
+      "local_library_path": "/home/andikadafan/my-video/.agents/skills/directing-stickman-videos/assets/b-audio-library/audio/music/bgm-cipher.mp3",
+      "sha256": "d3d0614535a61d748e2fd8d5117fc4d781022a7624794802a2462d8af3fdd522",
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "evidence_path": "/home/andikadafan/my-video/.agents/skills/directing-stickman-videos/assets/b-audio-library/licenses/CC-BY-4.0.txt",
+      "modifications": "Excerpted, faded, ducked ~20 dB beneath Indonesian voice-over with 0.5s story-twist silence cuts, and synchronized to B4 animation.",
+      "decision": "cleared_for_declared_use"
+    },
+    {
+      "id": "bgm-investigations",
+      "title": "Investigations",
+      "creator": "Kevin MacLeod (incompetech.com)",
+      "source_url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100646",
+      "local_library_path": "/home/andikadafan/my-video/.agents/skills/directing-stickman-videos/assets/b-audio-library/audio/music/bgm-investigations.mp3",
+      "sha256": "699f7a3cd227dfe5c1e88099b45af57202bfe9d56f86b8b43e4252b65dd96768",
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "evidence_path": "/home/andikadafan/my-video/.agents/skills/directing-stickman-videos/assets/b-audio-library/licenses/CC-BY-4.0.txt",
+      "modifications": "Excerpted, faded, ducked ~20 dB beneath Indonesian voice-over with 0.5s story-twist silence cuts, and synchronized to B4 animation.",
+      "decision": "cleared_for_declared_use"
+    },
+    {
+      "id": "bgm-decisions",
+      "title": "Decisions",
+      "creator": "Kevin MacLeod (incompetech.com)",
+      "source_url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100855",
+      "local_library_path": "/home/andikadafan/my-video/.agents/skills/directing-stickman-videos/assets/b-audio-library/audio/music/bgm-decisions.mp3",
+      "sha256": "2f6632cd35fc689ef2af72c7ddeec1cb86de289638e551368d92202e00a2e0c4",
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "evidence_path": "/home/andikadafan/my-video/.agents/skills/directing-stickman-videos/assets/b-audio-library/licenses/CC-BY-4.0.txt",
+      "modifications": "Excerpted, faded, ducked ~20 dB beneath Indonesian voice-over with 0.5s story-twist silence cuts, and synchronized to B4 animation.",
+      "decision": "cleared_for_declared_use"
+    },
+    {
+      "id": "bgm-darkest-child",
+      "title": "Darkest Child",
+      "creator": "Kevin MacLeod (incompetech.com)",
+      "source_url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100783",
+      "local_library_path": "/home/andikadafan/my-video/.agents/skills/directing-stickman-videos/assets/b-audio-library/audio/music/bgm-darkest-child.mp3",
+      "sha256": "7591bd67ba227c2a3ffd97a6751c66e0b56d543ba91a6a2699a765191c880518",
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "evidence_path": "/home/andikadafan/my-video/.agents/skills/directing-stickman-videos/assets/b-audio-library/licenses/CC-BY-4.0.txt",
+      "modifications": "Excerpted, faded, ducked ~20 dB beneath Indonesian voice-over with 0.5s story-twist silence cuts, and synchronized to B4 animation.",
+      "decision": "cleared_for_declared_use"
+    },
+    {
+      "id": "bgm-morning",
+      "title": "Morning",
+      "creator": "Kevin MacLeod (incompetech.com)",
+      "source_url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2300003",
+      "local_library_path": "/home/andikadafan/my-video/.agents/skills/directing-stickman-videos/assets/b-audio-library/audio/music/bgm-morning.mp3",
+      "sha256": "25a18be2e8b47ee75c336d9e27ac709bf71f0409806d696ab49ea2bddc113d80",
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "evidence_path": "/home/andikadafan/my-video/.agents/skills/directing-stickman-videos/assets/b-audio-library/licenses/CC-BY-4.0.txt",
+      "modifications": "Excerpted, faded, ducked ~20 dB beneath Indonesian voice-over with 0.5s story-twist silence cuts, and synchronized to B4 animation.",
+      "decision": "cleared_for_declared_use"
+    }
+  ],
+  "sfx_license_basis": "All selected SFX are CC0-1.0 from bundled B audio library"
+}

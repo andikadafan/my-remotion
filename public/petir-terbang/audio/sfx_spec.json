@@ -1,0 +1,19 @@
+{
+  "sounds": [
+    {"name": "wind_night", "want": "cold night wind outside, 12 seconds"},
+    {"name": "iron_thud", "want": "a heavy iron object dropped on a wooden table"},
+    {"name": "door_shut", "want": "a heavy wooden door slammed shut"},
+    {"name": "steps_grass", "want": "quiet footsteps on grass, 3 seconds"},
+    {"name": "match_light", "want": "a match struck and igniting"},
+    {"name": "fire_crackle", "want": "a crackling campfire, 10 seconds"},
+    {"name": "crickets_night", "want": "crickets chirping at night, 4 seconds"},
+    {"name": "clock_tick", "want": "a slow wooden clock ticking, 3 seconds"},
+    {"name": "sword_clang", "want": "a loud metallic sword clang impact"},
+    {"name": "iron_hit", "want": "a hammer hitting heavy metal", "n": 3},
+    {"name": "coins_jingle", "want": "metal coins clinking in a hand"},
+    {"name": "xray_whoosh", "want": "a fast cinematic whoosh transition"},
+    {"name": "heartbeat", "want": "a slow tense heartbeat, 6 seconds"},
+    {"name": "hammer_swing", "want": "a heavy object swung through the air"},
+    {"name": "morning_breeze", "want": "gentle wind at dawn, 8 seconds"}
+  ]
+}
