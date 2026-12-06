@@ -5,10 +5,19 @@ import { OtisElevatorAnimation } from "./OtisElevatorAnimation";
 import { PetirTerbang, PETIR_FRAMES } from "./videos/petir-terbang/PetirTerbang";
 import { PcTutorialEdit, PC_EDIT_FRAMES } from "./videos/pc-edit/PcTutorialEdit";
 import { AndroidTutorialEdit, ANDROID_EDIT_FRAMES } from "./videos/android-edit/AndroidTutorialEdit";
+import { IosTutorialEdit, IOS_EDIT_FRAMES } from "./videos/ios-edit/IosTutorialEdit";
 
 export const MyComposition = () => {
   return (
     <>
+      <Composition
+        id="IosTutorialEdit"
+        component={IosTutorialEdit}
+        durationInFrames={IOS_EDIT_FRAMES}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
       <Composition
         id="AndroidTutorialEdit"
         component={AndroidTutorialEdit}

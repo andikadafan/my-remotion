@@ -1,0 +1,149 @@
+{
+ "theme": null,
+ "format": "wav",
+ "formats": [
+  "wav"
+ ],
+ "sounds": [
+  {
+   "name": "tap_1",
+   "file": "tap_1.wav",
+   "files": [
+    "tap_1.wav"
+   ],
+   "sound": "hover/fingertip",
+   "dur_s": 0.339,
+   "lufs_max": -19.5,
+   "loop": false,
+   "ok": true
+  },
+  {
+   "name": "tap_2",
+   "file": "tap_2.wav",
+   "files": [
+    "tap_2.wav"
+   ],
+   "sound": "hover/fingertip",
+   "dur_s": 0.351,
+   "lufs_max": -19.4,
+   "loop": false,
+   "ok": true
+  },
+  {
+   "name": "tap_3",
+   "file": "tap_3.wav",
+   "files": [
+    "tap_3.wav"
+   ],
+   "sound": "hover/fingertip",
+   "dur_s": 0.346,
+   "lufs_max": -19.4,
+   "loop": false,
+   "ok": true
+  },
+  {
+   "name": "tap_4",
+   "file": "tap_4.wav",
+   "files": [
+    "tap_4.wav"
+   ],
+   "sound": "hover/fingertip",
+   "dur_s": 0.346,
+   "lufs_max": -19.4,
+   "loop": false,
+   "ok": true
+  },
+  {
+   "name": "pin_keys",
+   "file": "pin_keys.wav",
+   "files": [
+    "pin_keys.wav"
+   ],
+   "sound": "tick/key",
+   "dur_s": 0.95,
+   "lufs_max": -15.5,
+   "loop": false,
+   "ok": true
+  },
+  {
+   "name": "logo_hit",
+   "file": "logo_hit.wav",
+   "files": [
+    "logo_hit.wav"
+   ],
+   "sound": "logo/bag",
+   "dur_s": 0.472,
+   "lufs_max": -19.6,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 1,
+    "of": 1,
+    "recording": "recording 1 of 1"
+   }
+  },
+  {
+   "name": "card_thump",
+   "file": "card_thump.wav",
+   "files": [
+    "card_thump.wav"
+   ],
+   "sound": "thump/soft",
+   "dur_s": 0.086,
+   "lufs_max": -23.0,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 3,
+    "of": 8,
+    "recording": "recording 3 of 8"
+   }
+  },
+  {
+   "name": "zoom_in",
+   "file": "zoom_in.wav",
+   "files": [
+    "zoom_in.wav"
+   ],
+   "sound": "whoosh/sweep",
+   "dur_s": 0.422,
+   "lufs_max": -14.0,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 1,
+    "of": 1,
+    "recording": "recording 1 of 1"
+   }
+  },
+  {
+   "name": "zoom_out",
+   "file": "zoom_out.wav",
+   "files": [
+    "zoom_out.wav"
+   ],
+   "sound": "flick/thin",
+   "dur_s": 0.217,
+   "lufs_max": -17.7,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 1,
+    "of": 5,
+    "recording": "recording 1 of 5"
+   }
+  },
+  {
+   "name": "room_bed",
+   "file": "room_bed.wav",
+   "files": [
+    "room_bed.wav"
+   ],
+   "sound": "room_tone/quiet",
+   "dur_s": 15.0,
+   "lufs_max": -30.0,
+   "loop": true,
+   "ok": true
+  }
+ ]
+}

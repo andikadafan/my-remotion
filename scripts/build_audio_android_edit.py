@@ -87,20 +87,108 @@ def place(buf: np.ndarray, clip: np.ndarray, t_sec: float, anchor: str = "arrive
 
 
 def build_bed() -> np.ndarray:
+    """Build a clean, modern, subtle 108-BPM tech-lofi chord + pulse BGM bed layered with soft room tone."""
     raw = load_clip("room_bed.wav", target_peak_db=-24.0)
     dark = lowpass(raw, 680.0)
     xf = int(0.6 * SR)
-    out = dark.copy()
-    while len(out) < N:
+    room = dark.copy()
+    while len(room) < N:
         fo = np.linspace(1, 0, xf, dtype=np.float32)[:, None]
         fi = np.linspace(0, 1, xf, dtype=np.float32)[:, None]
-        ov = out[-xf:] * fo + dark[:xf] * fi
-        out = np.concatenate([out[:-xf], ov, dark[xf:]], axis=0)
-    out = out[:N]
-    rms = float(np.sqrt(np.mean(out ** 2)))
-    if rms > 1e-8:
-        out *= (10 ** (-51.0 / 20.0)) / rms
-    return fade(out, 0.35, 0.5)
+        ov = room[-xf:] * fo + dark[:xf] * fi
+        room = np.concatenate([room[:-xf], ov, dark[xf:]], axis=0)
+    room = room[:N]
+    r_rms = float(np.sqrt(np.mean(room ** 2)))
+    if r_rms > 1e-8:
+        room *= (10 ** (-52.0 / 20.0)) / r_rms
+
+    # Modern 108 BPM warm Rhodes-style chord progression (Am9 -> Fmaj7 -> Cmaj9 -> G6)
+    bpm = 108.0
+    beat_s = 60.0 / bpm
+    bar_s = beat_s * 4.0
+    t = np.arange(N, dtype=np.float64) / SR
+    bgm_l = np.zeros(N, dtype=np.float64)
+    bgm_r = np.zeros(N, dtype=np.float64)
+
+    chords = [
+        [220.00, 261.63, 329.63, 392.00, 493.88],  # Am9
+        [174.61, 220.00, 261.63, 329.63, 392.00],  # Fmaj9
+        [196.00, 261.63, 329.63, 392.00, 493.88],  # Cmaj9/G
+        [196.00, 246.94, 293.66, 329.63, 440.00],  # G6/9
+    ]
+    roots = [110.00, 87.31, 130.81, 98.00]
+
+    n_bars = int(math.ceil(TOTAL_SEC / bar_s))
+    for b_idx in range(n_bars):
+        t0 = b_idx * bar_s
+        i0 = int(t0 * SR)
+        i1 = min(N, int((t0 + bar_s) * SR))
+        if i0 >= N:
+            break
+        lt = t[i0:i1] - t0
+        chord = chords[b_idx % len(chords)]
+        root = roots[b_idx % len(roots)]
+
+        # Warm electric-piano pad with gentle 1/4-note rhythmic breathing
+        env_bar = np.minimum(1.0, lt / 0.14) * np.minimum(1.0, np.maximum(0.0, (bar_s - lt) / 0.18))
+        pump = 0.78 + 0.22 * np.sin(2 * math.pi * (lt / beat_s) - math.pi / 2)
+        pad_l = np.zeros_like(lt)
+        pad_r = np.zeros_like(lt)
+        for ci, freq in enumerate(chord):
+            det = 1.0 + (ci - 2) * 0.0012
+            tone = np.sin(2 * math.pi * freq * lt) + 0.25 * np.sin(4 * math.pi * freq * lt)
+            tone_r = np.sin(2 * math.pi * freq * det * lt + 0.3) + 0.25 * np.sin(4 * math.pi * freq * det * lt)
+            pad_l += tone * (0.18 / len(chord))
+            pad_r += tone_r * (0.18 / len(chord))
+
+        # Soft pulsing sub-bass on beats 1 and 3
+        bass = np.zeros_like(lt)
+        for beat_pos in (0.0, 2.0, 3.5):
+            bt = lt - beat_pos * beat_s
+            m = bt >= 0
+            if np.any(m):
+                b_env = np.exp(-bt[m] * 3.8) * np.minimum(1.0, bt[m] / 0.015)
+                bass[m] += np.sin(2 * math.pi * root * bt[m]) * b_env * 0.24
+
+        # Subtle crisp pluck arpeggio accent (modern SaaS tutorial feel)
+        arp = np.zeros_like(lt)
+        for step in range(8):
+            st = lt - step * (beat_s * 0.5)
+            m = (st >= 0) & (st < 0.35)
+            if np.any(m):
+                f_arp = chord[(step + b_idx) % len(chord)] * 2.0
+                a_env = np.exp(-st[m] * 14.0) * np.minimum(1.0, st[m] / 0.004)
+                arp[m] += np.sin(2 * math.pi * f_arp * st[m]) * a_env * 0.055
+
+        bgm_l[i0:i1] += (pad_l * env_bar * pump + bass + arp * 0.85)
+        bgm_r[i0:i1] += (pad_r * env_bar * pump + bass + arp * 1.15)
+
+    # Soft muffled kick pulse on beats 1 & 3 for forward energy
+    n_beats = int(math.ceil(TOTAL_SEC / beat_s))
+    for k_idx in range(n_beats):
+        if k_idx % 2 != 0:
+            continue
+        t0 = k_idx * beat_s
+        i0 = int(t0 * SR)
+        i1 = min(N, i0 + int(0.16 * SR))
+        if i0 >= N:
+            break
+        kt = np.arange(i1 - i0, dtype=np.float64) / SR
+        freq_sweep = 48.0 + 72.0 * np.exp(-kt * 28.0)
+        phase = 2 * math.pi * np.cumsum(freq_sweep) / SR
+        kick = np.sin(phase) * np.exp(-kt * 16.0) * 0.22
+        bgm_l[i0:i1] += kick
+        bgm_r[i0:i1] += kick
+
+    bgm = np.stack([bgm_l, bgm_r], axis=1).astype(np.float32)
+    bgm = lowpass(bgm, 2800.0)
+
+    # Normalize BGM cleanly to -22.5 dBFS RMS so real SFX stays punchy and crystal clear
+    b_rms = float(np.sqrt(np.mean(bgm ** 2)))
+    if b_rms > 1e-8:
+        bgm *= (10 ** (-22.5 / 20.0)) / b_rms
+
+    return fade(bgm + room, 0.35, 1.1)
 
 
 def main() -> None:

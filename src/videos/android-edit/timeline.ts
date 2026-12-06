@@ -1,6 +1,6 @@
-// Timeline, aggressive lag-free trim map, tap-following auto-zoom, tap ripples, privacy censors, and step badges
-// for AndroidTutorialEdit (1080x1920 vertical 9:16, 30fps, 39.50s / 1185 frames).
-// Source: public/android-edit/android_cfr.mp4 (720x1600, 30fps CFR normalized from 145.3s VFR screen recording).
+// Upgraded flagship timeline for AndroidTutorialEdit (1080x1920 vertical 9:16, 30fps, 39.50s / 1185 frames).
+// Features: lag-free trim map, airtight privacy censors (search history + Google email + tunnel URL),
+// tap-following auto-zoom, interactive highlight boxes + floating callout pills, tap ripples, and 6-step badges.
 
 export const FPS = 30;
 export const TOTAL_SEC = 39.5;
@@ -35,7 +35,7 @@ export const srcTimeAt = (t: number): number | null => {
   return null;
 };
 
-// ---------------- Privacy Censor Masks (in phone-screen normalized coordinates [0..1]) ----------------
+// ---------------- Airtight Privacy Censor Masks (in phone-screen normalized coordinates [0..1]) ----------------
 export type CensorBox = {
   id: string;
   srcStart: number;
@@ -45,10 +45,62 @@ export type CensorBox = {
   w: number; // width % (0..1)
   h: number; // height % (0..1)
   bg: string;
+  borderRadius?: number;
   label?: string;
+  pillUrl?: string;
 };
 
-export const CENSORS: CensorBox[] = [];
+export const CENSORS: CensorBox[] = [
+  {
+    // Hides personal Chrome search history below "Link yang Anda salin"
+    id: "chrome_search_history",
+    srcStart: 57.2,
+    srcEnd: 59.6,
+    x: 0.0,
+    y: 0.182,
+    w: 1.0,
+    h: 0.82,
+    bg: "linear-gradient(180deg, #12141a 0%, #0d0f14 100%)",
+    label: "Riwayat Pencarian Disembunyikan",
+  },
+  {
+    // Hides Google Save-Password banner containing personal Gmail address
+    id: "google_save_password",
+    srcStart: 76.2,
+    srcEnd: 79.6,
+    x: 0.0,
+    y: 0.079,
+    w: 1.0,
+    h: 0.105,
+    bg: "#111216",
+  },
+  {
+    // Replaces raw trycloudflare tunnel URL in Chrome address bar with clean portal pill
+    id: "cloudflare_url_main",
+    srcStart: 71.0,
+    srcEnd: 88.5,
+    x: 0.09,
+    y: 0.044,
+    w: 0.63,
+    h: 0.036,
+    bg: "#1f2128",
+    borderRadius: 16,
+    pillUrl: "🔒  portal.nf-login.app",
+  },
+  {
+    // Replaces raw trycloudflare tunnel URL when returning to NF Login tab
+    id: "cloudflare_url_return",
+    srcStart: 101.4,
+    srcEnd: 103.9,
+    x: 0.09,
+    y: 0.044,
+    w: 0.63,
+    h: 0.036,
+    bg: "#1f2128",
+    borderRadius: 16,
+    pillUrl: "🔒  portal.nf-login.app",
+  },
+];
 
 // ---------------- Dynamic Tap-Following Zoom-In / Zoom-Out Keyframes ----------------
 export type ZoomKey = { t: number; scale: number; fx: number; fy: number };
@@ -56,12 +108,12 @@ export type ZoomKey = { t: number; scale: number; fx: number; fy: number };
 export const ZOOM_KEYS: ZoomKey[] = [
   { t: 0.0,  scale: 1.00, fx: 0.50, fy: 0.50 },
   { t: 2.0,  scale: 1.02, fx: 0.50, fy: 0.50 },
-  { t: 2.9,  scale: 1.65, fx: 0.44, fy: 0.44 }, // Zoom IN onto Chrome icon
-  { t: 4.1,  scale: 1.65, fx: 0.44, fy: 0.44 },
+  { t: 2.9,  scale: 1.68, fx: 0.44, fy: 0.44 }, // Zoom IN onto Chrome icon
+  { t: 4.1,  scale: 1.68, fx: 0.44, fy: 0.44 },
   { t: 4.6,  scale: 1.02, fx: 0.50, fy: 0.45 }, // Zoom OUT for Chrome open
   { t: 6.4,  scale: 1.04, fx: 0.50, fy: 0.35 },
-  { t: 7.2,  scale: 1.24, fx: 0.50, fy: 0.18 }, // Clean readable Zoom IN onto "Link yang Anda salin"
-  { t: 8.6,  scale: 1.24, fx: 0.50, fy: 0.18 },
+  { t: 7.2,  scale: 1.26, fx: 0.50, fy: 0.18 }, // Clean readable Zoom IN onto "Link yang Anda salin"
+  { t: 8.6,  scale: 1.26, fx: 0.50, fy: 0.18 },
   { t: 9.0,  scale: 1.06, fx: 0.50, fy: 0.42 }, // Brief breathe as NF Login appears
   { t: 9.6,  scale: 1.38, fx: 0.50, fy: 0.42 }, // Zoom IN onto PIN + Masuk
   { t: 13.0, scale: 1.38, fx: 0.50, fy: 0.42 },
@@ -107,28 +159,151 @@ export const zoomAt = (t: number): { scale: number; fx: number; fy: number } => 
   return last;
 };
 
+// ---------------- Interactive UI Highlight Boxes & Floating Action Callouts ----------------
+export type ActionCallout = {
+  id: string;
+  start: number;
+  end: number;
+  // Highlight box in normalized phone screen coordinates [0..1]
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  radius: number;
+  label: string;
+  pillPos: "above" | "below";
+  accent?: string;
+};
+
+export const CALLOUTS: ActionCallout[] = [
+  {
+    id: "hl_chrome",
+    start: 2.75,
+    end: 4.15,
+    x: 0.34,
+    y: 0.405,
+    w: 0.16,
+    h: 0.072,
+    radius: 28,
+    label: "Tap Chrome",
+    pillPos: "above",
+    accent: "#38bdf8",
+  },
+  {
+    id: "hl_link",
+    start: 7.0,
+    end: 8.65,
+    x: 0.03,
+    y: 0.102,
+    w: 0.94,
+    h: 0.072,
+    radius: 22,
+    label: "Ketuk Link Salinan",
+    pillPos: "below",
+    accent: "#38bdf8",
+  },
+  {
+    id: "hl_pin",
+    start: 9.6,
+    end: 12.95,
+    x: 0.12,
+    y: 0.345,
+    w: 0.76,
+    h: 0.125,
+    radius: 18,
+    label: "Isi PIN → Klik Masuk",
+    pillPos: "below",
+    accent: "#ff4d5a",
+  },
+  {
+    id: "hl_hp",
+    start: 15.8,
+    end: 18.6,
+    x: 0.51,
+    y: 0.492,
+    w: 0.36,
+    h: 0.068,
+    radius: 16,
+    label: "Pilih Perangkat HP",
+    pillPos: "above",
+    accent: "#ff4d5a",
+  },
+  {
+    id: "hl_cookie",
+    start: 20.6,
+    end: 22.5,
+    x: 0.10,
+    y: 0.582,
+    w: 0.80,
+    h: 0.052,
+    radius: 14,
+    label: "Wajib Klik Ini Dulu!",
+    pillPos: "above",
+    accent: "#f59e0b",
+  },
+  {
+    id: "hl_close_tab",
+    start: 23.0,
+    end: 24.3,
+    x: 0.81,
+    y: 0.212,
+    w: 0.13,
+    h: 0.058,
+    radius: 14,
+    label: "Tutup Tab Cookie",
+    pillPos: "below",
+    accent: "#38bdf8",
+  },
+  {
+    id: "hl_buka_nf",
+    start: 25.0,
+    end: 26.6,
+    x: 0.10,
+    y: 0.635,
+    w: 0.80,
+    h: 0.066,
+    radius: 16,
+    label: "Klik 2. Buka Netflix",
+    pillPos: "above",
+    accent: "#ff4d5a",
+  },
+  {
+    id: "hl_buka_app",
+    start: 28.3,
+    end: 30.55,
+    x: 0.06,
+    y: 0.822,
+    w: 0.88,
+    h: 0.062,
+    radius: 16,
+    label: "Ketuk Buka Aplikasi",
+    pillPos: "above",
+    accent: "#ff4d5a",
+  },
+];
+
 // ---------------- Animated Tap Ripple Points (synced to exact UI actions!) ----------------
 export type TapPoint = { t: number; x: number; y: number; accent?: boolean; label: string };
 export const TAPS: TapPoint[] = [
-  { t: 3.65,  x: 0.42, y: 0.44, accent: true,  label: "Tap Chrome icon" },
-  { t: 6.45,  x: 0.50, y: 0.35, accent: false, label: "Tap address bar" },
-  { t: 8.15,  x: 0.46, y: 0.14, accent: true,  label: "Tap Link yang Anda salin" },
-  { t: 10.10, x: 0.50, y: 0.37, accent: false, label: "Tap PIN field" },
-  { t: 12.60, x: 0.50, y: 0.44, accent: true,  label: "Tap Masuk" },
-  { t: 17.60, x: 0.72, y: 0.53, accent: true,  label: "Tap HP (Android Chrome)" },
-  { t: 21.85, x: 0.50, y: 0.62, accent: true,  label: "Tap 1. Bersihkan Cookie Netflix Dulu" },
-  { t: 23.60, x: 0.87, y: 0.24, accent: false, label: "Close clearcookies tab" },
-  { t: 26.00, x: 0.50, y: 0.67, accent: true,  label: "Tap 2. Buka Netflix" },
+  { t: 3.65,  x: 0.42, y: 0.44,  accent: true,  label: "Tap Chrome icon" },
+  { t: 6.45,  x: 0.50, y: 0.35,  accent: false, label: "Tap address bar" },
+  { t: 8.15,  x: 0.46, y: 0.14,  accent: true,  label: "Tap Link yang Anda salin" },
+  { t: 10.10, x: 0.50, y: 0.37,  accent: false, label: "Tap PIN field" },
+  { t: 12.60, x: 0.50, y: 0.44,  accent: true,  label: "Tap Masuk" },
+  { t: 17.60, x: 0.72, y: 0.53,  accent: true,  label: "Tap HP (Android Chrome)" },
+  { t: 21.85, x: 0.50, y: 0.62,  accent: true,  label: "Tap 1. Bersihkan Cookie Netflix Dulu" },
+  { t: 23.60, x: 0.87, y: 0.24,  accent: false, label: "Close clearcookies tab" },
+  { t: 26.00, x: 0.50, y: 0.67,  accent: true,  label: "Tap 2. Buka Netflix" },
   { t: 29.85, x: 0.50, y: 0.865, accent: true,  label: "Tap Buka Aplikasi" },
 ];
 
 // ---------------- Step Callout Header Badges ----------------
-export type StepBadge = { num: string; title: string; sub: string; start: number; end: number };
+export type StepBadge = { num: string; idx: number; title: string; sub: string; start: number; end: number };
 export const STEP_BADGES: StepBadge[] = [
-  { num: "01", title: "Buka Google Chrome",          sub: "Android wajib pakai browser Chrome",        start: 2.1,  end: 4.4  },
-  { num: "02", title: "Tempel Link Portal",          sub: "Ketuk kolom alamat → Link yang Anda salin", start: 4.6,  end: 8.7  },
-  { num: "03", title: "Masukkan PIN & Pilih HP",     sub: "Ketik PIN → Masuk → Pilih perangkat HP",    start: 8.9,  end: 19.4 },
-  { num: "04", title: "Bersihkan Cookie Dulu",       sub: "Ketuk tombol 1 lalu tutup tab barunya",     start: 19.6, end: 24.4 },
-  { num: "05", title: "Buka Netflix → Aplikasi",     sub: "Klik 2. Buka Netflix lalu Buka Aplikasi",   start: 24.6, end: 30.7 },
-  { num: "06", title: "Otomatis Masuk & Siap Nonton",sub: "Info dipindahkan, langsung pilih profil!",  start: 30.9, end: 37.2 },
+  { num: "01", idx: 0, title: "Buka Google Chrome",           sub: "Android wajib pakai browser Chrome",         start: 2.1,  end: 4.4  },
+  { num: "02", idx: 1, title: "Tempel Link Portal",           sub: "Ketuk kolom alamat → Link yang Anda salin",  start: 4.6,  end: 8.7  },
+  { num: "03", idx: 2, title: "Masukkan PIN & Pilih HP",      sub: "Ketik PIN → Masuk → Pilih perangkat HP",     start: 8.9,  end: 19.4 },
+  { num: "04", idx: 3, title: "Bersihkan Cookie Dulu",        sub: "Ketuk tombol 1 lalu tutup tab barunya",      start: 19.6, end: 24.4 },
+  { num: "05", idx: 4, title: "Buka Netflix → Aplikasi",      sub: "Klik 2. Buka Netflix lalu Buka Aplikasi",    start: 24.6, end: 30.7 },
+  { num: "06", idx: 5, title: "Otomatis Masuk & Siap Nonton", sub: "Info dipindahkan, langsung pilih profil!",   start: 30.9, end: 37.2 },
 ];
