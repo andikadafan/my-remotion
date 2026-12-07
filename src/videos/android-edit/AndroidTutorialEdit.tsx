@@ -1,8 +1,5 @@
-// Upgraded Flagship 3D Vertical 9:16 Remotion Tutorial Edit (1080x1920, 30fps, 39.5s / 1185 frames).
-// Features: kinetic hook intro, 3D perspective titanium smartphone mockup with focal tilt & tap physics,
-// phase-reactive studio aurora & floating particles, airtight privacy censors (search history, email, URL),
-// animated UI highlight boxes + floating action callout pills, multi-ring tap ripples,
-// segmented 6-step progress bar, live success toast, celebratory outro, and upgraded SFX + BGM mix.
+// Full Uncut & Uncensored Flagship 3D Vertical 9:16 Remotion Android Tutorial Edit
+// (1080x1920, 30fps, 149.50s / 4485 frames — ZERO cuts, ZERO censors).
 import React from "react";
 import {
   AbsoluteFill,
@@ -19,15 +16,14 @@ import {
 import {
   ActionCallout,
   CALLOUTS,
-  CENSORS,
   CLIPS,
-  CUT_TIMES,
   FPS,
   STEP_BADGES,
   TAPS,
   TOTAL_FRAMES,
   TOTAL_SEC,
-  srcTimeAt,
+  VIDEO_END,
+  VIDEO_OFFSET,
   zoomAt,
 } from "./timeline";
 
@@ -49,17 +45,17 @@ const FONT_CSS = `
 `;
 
 // Deterministic floating bokeh/dust particles for studio atmosphere
-const PARTICLES = Array.from({ length: 18 }, (_, i) => {
+const PARTICLES = Array.from({ length: 16 }, (_, i) => {
   const seed = (i + 1) * 137.508;
   return {
     id: i,
     x: (Math.sin(seed) * 0.5 + 0.5) * 100,
     y: (Math.cos(seed * 1.3) * 0.5 + 0.5) * 100,
     size: 4 + (i % 5) * 2.5,
-    speedY: 1.6 + (i % 4) * 0.8,
-    driftX: 1.5 + (i % 3) * 1.2,
+    speedY: 1.5 + (i % 4) * 0.7,
+    driftX: 1.4 + (i % 3) * 1.1,
     phase: seed,
-    alpha: 0.12 + (i % 4) * 0.06,
+    alpha: 0.12 + (i % 4) * 0.05,
   };
 });
 
@@ -105,7 +101,6 @@ const IntroCard: React.FC = () => {
         overflow: "hidden",
       }}
     >
-      {/* Dramatic Netflix-style vertical light streaks */}
       {[18, 34, 66, 82].map((leftPct, idx) => {
         const streakOp = interpolate(frame, [0, 18, 52], [0, 0.22, 0.08], {
           extrapolateLeft: "clamp",
@@ -139,7 +134,6 @@ const IntroCard: React.FC = () => {
           zIndex: 2,
         }}
       >
-        {/* Top hook pill */}
         <div
           style={{
             transform: `translateY(${interpolate(badgeIn, [0, 1], [36, 0])}px) scale(${0.85 + 0.15 * badgeIn})`,
@@ -148,7 +142,7 @@ const IntroCard: React.FC = () => {
             borderRadius: 999,
             background: "linear-gradient(135deg, rgba(229,9,20,0.28), rgba(255,77,90,0.14))",
             border: "1.5px solid rgba(255, 90, 100, 0.65)",
-            boxShadow: "0 0 36px rgba(229,9,20,0.35)",
+            boxShadow: "0 0 28px rgba(229,9,20,0.35)",
             color: "#ff858d",
             fontSize: 25,
             fontWeight: 900,
@@ -156,10 +150,9 @@ const IntroCard: React.FC = () => {
             textTransform: "uppercase",
           }}
         >
-          ⚡ Tutorial Android • Super Cepat
+          ⚡ Tutorial Android • Lengkap &amp; Real-Time
         </div>
 
-        {/* Stacked Kinetic Display Headline */}
         <div style={{ display: "flex", flexDirection: "column", alignItems: "center", lineHeight: 0.98 }}>
           <div
             style={{
@@ -170,7 +163,7 @@ const IntroCard: React.FC = () => {
               textTransform: "uppercase",
               transform: `translateY(${interpolate(title1In, [0, 1], [54, 0])}px)`,
               opacity: title1In,
-              textShadow: "0 12px 36px rgba(0,0,0,0.7)",
+              textShadow: "0 10px 28px rgba(0,0,0,0.7)",
             }}
           >
             CARA LOGIN
@@ -186,13 +179,12 @@ const IntroCard: React.FC = () => {
               textTransform: "uppercase",
               transform: `translateY(${interpolate(title2In, [0, 1], [62, 0])}px) scale(${0.86 + 0.14 * title2In})`,
               opacity: title2In,
-              textShadow: "0 0 55px rgba(229,9,20,0.72), 0 18px 42px rgba(0,0,0,0.8)",
+              textShadow: "0 0 42px rgba(229,9,20,0.7), 0 14px 32px rgba(0,0,0,0.8)",
               overflow: "hidden",
               padding: "4px 16px",
             }}
           >
             NETFLIX
-            {/* Light sweep across NETFLIX word */}
             <div
               style={{
                 position: "absolute",
@@ -216,25 +208,23 @@ const IntroCard: React.FC = () => {
               textTransform: "uppercase",
               transform: `translateY(${interpolate(title3In, [0, 1], [48, 0])}px)`,
               opacity: title3In,
-              textShadow: "0 10px 30px rgba(0,0,0,0.7)",
+              textShadow: "0 10px 28px rgba(0,0,0,0.7)",
             }}
           >
             DI HP ANDROID
           </div>
         </div>
 
-        {/* Glowing divider bar */}
         <div
           style={{
             width: interpolate(title3In, [0, 1], [0, 260]),
             height: 5,
             borderRadius: 999,
             background: "linear-gradient(90deg, transparent, #e50914, #ff6b72, transparent)",
-            boxShadow: "0 0 22px rgba(229,9,20,0.85)",
+            boxShadow: "0 0 18px rgba(229,9,20,0.8)",
           }}
         />
 
-        {/* Feature Chips */}
         <div
           style={{
             display: "flex",
@@ -246,7 +236,7 @@ const IntroCard: React.FC = () => {
             opacity: chipsIn,
           }}
         >
-          {["✓ Pakai Chrome", "✓ Tanpa Email & Sandi", "✓ 6 Langkah Praktis"].map((txt, i) => (
+          {["✓ Wajib Pakai Chrome", "✓ Tanpa Email & Sandi", "✓ Full Tanpa Cut"].map((txt, i) => (
             <div
               key={i}
               style={{
@@ -257,7 +247,7 @@ const IntroCard: React.FC = () => {
                 color: "rgba(255,255,255,0.92)",
                 fontSize: 25,
                 fontWeight: 700,
-                boxShadow: "0 10px 26px rgba(0,0,0,0.35)",
+                boxShadow: "0 8px 20px rgba(0,0,0,0.35)",
               }}
             >
               {txt}
@@ -292,7 +282,6 @@ const OutroCard: React.FC = () => {
         overflow: "hidden",
       }}
     >
-      {/* Celebration Radial Sparkles */}
       {SPARKLES.map((sp) => {
         const spProg = spring({
           frame: Math.max(0, frame - sp.delay),
@@ -302,7 +291,7 @@ const OutroCard: React.FC = () => {
         const r = sp.dist * spProg;
         const x = Math.cos(sp.angle) * r;
         const y = Math.sin(sp.angle) * r - 110;
-        const op = interpolate(frame - sp.delay, [0, 8, 52, 66], [0, 0.9, 0.7, 0.2], {
+        const op = interpolate(frame - sp.delay, [0, 8, 48, 66], [0, 0.9, 0.7, 0.2], {
           extrapolateLeft: "clamp",
           extrapolateRight: "clamp",
         });
@@ -317,7 +306,7 @@ const OutroCard: React.FC = () => {
               height: sp.size,
               borderRadius: sp.id % 2 === 0 ? "50%" : 3,
               background: sp.color,
-              boxShadow: `0 0 14px ${sp.color}`,
+              boxShadow: `0 0 12px ${sp.color}`,
               transform: `translate(${x}px, ${y}px) rotate(${frame * 4 + sp.id * 25}deg)`,
               opacity: op,
             }}
@@ -336,7 +325,6 @@ const OutroCard: React.FC = () => {
           zIndex: 2,
         }}
       >
-        {/* Animated Emerald Checkmark Badge */}
         <div
           style={{
             position: "relative",
@@ -348,7 +336,7 @@ const OutroCard: React.FC = () => {
             alignItems: "center",
             justifyContent: "center",
             transform: `scale(${interpolate(enter, [0, 1], [0.5, 1]) * pulse})`,
-            boxShadow: "0 0 65px rgba(34,197,94,0.6), 0 18px 46px rgba(0,0,0,0.65)",
+            boxShadow: "0 0 48px rgba(34,197,94,0.55), 0 16px 36px rgba(0,0,0,0.6)",
             border: "3px solid rgba(187,247,208,0.55)",
           }}
         >
@@ -375,7 +363,7 @@ const OutroCard: React.FC = () => {
             textTransform: "uppercase",
             transform: `translateY(${interpolate(textIn, [0, 1], [40, 0])}px)`,
             opacity: textIn,
-            textShadow: "0 12px 36px rgba(0,0,0,0.7)",
+            textShadow: "0 10px 30px rgba(0,0,0,0.7)",
           }}
         >
           BERHASIL LOGIN
@@ -408,7 +396,7 @@ const OutroCard: React.FC = () => {
             letterSpacing: 0.6,
             transform: `translateY(${interpolate(ctaIn, [0, 1], [28, 0])}px) scale(${0.92 + 0.08 * ctaIn})`,
             opacity: ctaIn,
-            boxShadow: "0 12px 34px rgba(0,0,0,0.45)",
+            boxShadow: "0 10px 26px rgba(0,0,0,0.45)",
           }}
         >
           Simpan Video Ini Biar Nggak Lupa ★
@@ -426,9 +414,10 @@ const StepHeader: React.FC<{ t: number }> = ({ t }) => {
   const localFrame = Math.round((t - badge.start) * fps);
   const remainSec = badge.end - t;
   const pop = spring({ frame: localFrame, fps, config: { damping: 16, stiffness: 200 } });
-  const fadeOut = interpolate(remainSec, [0, 0.2], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const fadeOut = interpolate(remainSec, [0, 0.18], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   const ty = interpolate(pop, [0, 1], [-28, 0]);
-  const isSuccess = badge.idx === 5 && t >= 33.2;
+  const isSuccess = badge.idx === 5 && t >= 142.0;
+  const isChrome = badge.idx === 0 || badge.idx === 1;
 
   return (
     <div
@@ -445,16 +434,23 @@ const StepHeader: React.FC<{ t: number }> = ({ t }) => {
         padding: "18px 26px 18px 20px",
         borderRadius: 26,
         background: "linear-gradient(135deg, rgba(20, 22, 34, 0.94), rgba(12, 13, 22, 0.96))",
-        border: `1.5px solid ${isSuccess ? "rgba(74,222,128,0.48)" : "rgba(255, 255, 255, 0.16)"}`,
+        border: `1.5px solid ${
+          isSuccess
+            ? "rgba(74,222,128,0.48)"
+            : isChrome
+              ? "rgba(56,189,248,0.45)"
+              : "rgba(255, 255, 255, 0.16)"
+        }`,
         boxShadow: isSuccess
-          ? "0 20px 48px rgba(0,0,0,0.62), 0 0 32px rgba(34,197,94,0.22)"
-          : "0 20px 48px rgba(0,0,0,0.62), 0 0 28px rgba(229,9,20,0.16)",
+          ? "0 14px 32px rgba(0,0,0,0.58), 0 0 24px rgba(34,197,94,0.20)"
+          : isChrome
+            ? "0 14px 32px rgba(0,0,0,0.58), 0 0 22px rgba(56,189,248,0.18)"
+            : "0 14px 32px rgba(0,0,0,0.58), 0 0 22px rgba(229,9,20,0.16)",
         fontFamily: "'NunitoUI', 'Inter', system-ui, sans-serif",
         overflow: "hidden",
         zIndex: 10,
       }}
     >
-      {/* Glowing Step Number Tile */}
       <div
         style={{
           minWidth: 68,
@@ -462,14 +458,20 @@ const StepHeader: React.FC<{ t: number }> = ({ t }) => {
           borderRadius: 20,
           background: isSuccess
             ? "linear-gradient(135deg, #22c55e, #15803d)"
-            : "linear-gradient(135deg, #ff2a36, #b20710)",
+            : isChrome
+              ? "linear-gradient(135deg, #38bdf8, #0284c7)"
+              : "linear-gradient(135deg, #ff2a36, #b20710)",
           color: "#ffffff",
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
           fontSize: 30,
           fontWeight: 900,
-          boxShadow: isSuccess ? "0 8px 24px rgba(34,197,94,0.5)" : "0 8px 24px rgba(229,9,20,0.52)",
+          boxShadow: isSuccess
+            ? "0 6px 18px rgba(34,197,94,0.45)"
+            : isChrome
+              ? "0 6px 18px rgba(56,189,248,0.45)"
+              : "0 6px 18px rgba(229,9,20,0.45)",
         }}
       >
         {isSuccess ? "✓" : badge.num}
@@ -484,7 +486,6 @@ const StepHeader: React.FC<{ t: number }> = ({ t }) => {
         </div>
       </div>
 
-      {/* Subtle bottom accent strip */}
       <div
         style={{
           position: "absolute",
@@ -494,7 +495,9 @@ const StepHeader: React.FC<{ t: number }> = ({ t }) => {
           height: 3,
           background: isSuccess
             ? "linear-gradient(90deg, #22c55e, #86efac, transparent)"
-            : "linear-gradient(90deg, #e50914, #ff6b72, transparent)",
+            : isChrome
+              ? "linear-gradient(90deg, #38bdf8, #7dd3fc, transparent)"
+              : "linear-gradient(90deg, #e50914, #ff6b72, transparent)",
         }}
       />
     </div>
@@ -509,22 +512,20 @@ const ActionCalloutOverlay: React.FC<{ callout: ActionCallout; t: number; fps: n
   const localFrame = Math.round((t - callout.start) * fps);
   const remain = callout.end - t;
   const pop = spring({ frame: localFrame, fps, config: { damping: 14, stiffness: 210 } });
-  const fadeOut = interpolate(remain, [0, 0.18], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const fadeOut = interpolate(remain, [0, 0.16], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   const op = pop * fadeOut;
   const accent = callout.accent ?? "#ff4d5a";
   const pulse = 1 + Math.sin(localFrame * 0.28) * 0.025;
   const bob = Math.sin(localFrame * 0.25) * 4;
 
-  // Keep pill centered on box, clamped safely inside screen width
   const cxPct = Math.max(24, Math.min(76, (callout.x + callout.w / 2) * 100));
   const pillTopPct =
     callout.pillPos === "above"
-      ? Math.max(2, callout.y * 100 - 4.4)
-      : Math.min(93, (callout.y + callout.h) * 100 + 1.4);
+      ? Math.max(3, callout.y * 100 - 4.4)
+      : Math.min(92, (callout.y + callout.h) * 100 + 1.4);
 
   return (
     <>
-      {/* Glowing Highlight Border around exact target UI element */}
       <div
         style={{
           position: "absolute",
@@ -535,14 +536,13 @@ const ActionCalloutOverlay: React.FC<{ callout: ActionCallout; t: number; fps: n
           borderRadius: callout.radius,
           border: `3.5px solid ${accent}`,
           background: `${accent}18`,
-          boxShadow: `0 0 24px ${accent}99, inset 0 0 14px ${accent}33`,
+          boxShadow: `0 0 18px ${accent}88, inset 0 0 10px ${accent}28`,
           transform: `scale(${(0.95 + 0.05 * pop) * pulse})`,
           opacity: op,
           pointerEvents: "none",
         }}
       />
 
-      {/* Floating Action Callout Pill */}
       <div
         style={{
           position: "absolute",
@@ -554,7 +554,7 @@ const ActionCalloutOverlay: React.FC<{ callout: ActionCallout; t: number; fps: n
           borderRadius: 999,
           background: "rgba(11, 13, 21, 0.94)",
           border: `2px solid ${accent}`,
-          boxShadow: `0 8px 24px rgba(0,0,0,0.75), 0 0 18px ${accent}66`,
+          boxShadow: `0 6px 18px rgba(0,0,0,0.7), 0 0 14px ${accent}55`,
           color: "#ffffff",
           fontSize: 19,
           fontWeight: 900,
@@ -583,7 +583,9 @@ const SegmentedProgress: React.FC<{ t: number }> = ({ t }) => {
 
   const fmtTime = (sec: number) => {
     const s = Math.max(0, Math.floor(sec));
-    return `00:${String(s).padStart(2, "0")}`;
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    return `${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
   };
 
   return (
@@ -628,7 +630,8 @@ const SegmentedProgress: React.FC<{ t: number }> = ({ t }) => {
               : t <= b.start
                 ? 0
                 : Math.min(1, Math.max(0, (t - b.start) / Math.max(0.01, b.end - b.start)));
-          const isGreen = b.idx === 5 && t >= 33.2;
+          const isGreen = b.idx === 5 && t >= 142.0;
+          const isBlue = b.idx === 0 || b.idx === 1;
           return (
             <div
               key={b.num}
@@ -647,13 +650,9 @@ const SegmentedProgress: React.FC<{ t: number }> = ({ t }) => {
                   borderRadius: 999,
                   background: isGreen
                     ? "linear-gradient(90deg, #22c55e, #4ade80)"
-                    : "linear-gradient(90deg, #e50914, #ff5f6d)",
-                  boxShadow:
-                    fill > 0
-                      ? isGreen
-                        ? "0 0 14px rgba(34,197,94,0.8)"
-                        : "0 0 14px rgba(229,9,20,0.8)"
-                      : "none",
+                    : isBlue
+                      ? "linear-gradient(90deg, #38bdf8, #7dd3fc)"
+                      : "linear-gradient(90deg, #e50914, #ff5f6d)",
                 }}
               />
             </div>
@@ -671,14 +670,6 @@ export const AndroidTutorialEdit: React.FC = () => {
   const props = (getInputProps() as { muteAudio?: boolean }) ?? {};
 
   const { scale, fx, fy } = zoomAt(t);
-  const srcT = srcTimeAt(t);
-
-  // Snappy transition sweep across clip cuts
-  let cutSweep = 0;
-  for (const ct of CUT_TIMES) {
-    const d = Math.abs(t - ct);
-    if (d < 0.16) cutSweep = Math.max(cutSweep, 1 - d / 0.16);
-  }
 
   // Tactile phone micro-bounce when a tap hits
   let tapBounce = 0;
@@ -691,11 +682,11 @@ export const AndroidTutorialEdit: React.FC = () => {
 
   // Phone 3D entrance & exit choreography
   const phoneEnter = spring({
-    frame: Math.max(0, frame - Math.round(1.8 * FPS)),
+    frame: Math.max(0, frame - Math.round((VIDEO_OFFSET - 0.2) * FPS)),
     fps,
     config: { damping: 15, stiffness: 135 },
   });
-  const phoneExit = interpolate(t, [36.9, 37.5], [1, 0], {
+  const phoneExit = interpolate(t, [VIDEO_END - 0.25, VIDEO_END + 0.25], [1, 0], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
@@ -706,34 +697,49 @@ export const AndroidTutorialEdit: React.FC = () => {
     (1 - tapBounce * 0.009);
 
   // Subtle living 3D tilt following focal point + gentle idle float
-  const rotY = (fx - 0.5) * 16 + interpolate(phoneEnter, [0, 1], [-12, 0]);
-  const rotX = (0.5 - fy) * 9 + interpolate(phoneEnter, [0, 1], [14, 0]);
-  const floatY = Math.sin(t * 1.5) * 5;
+  const rotY = (fx - 0.5) * 14 + interpolate(phoneEnter, [0, 1], [-12, 0]);
+  const rotX = (0.5 - fy) * 8 + interpolate(phoneEnter, [0, 1], [14, 0]);
+  const floatY = Math.sin(t * 1.4) * 5;
 
   // Phase-reactive studio ambient glow colors
-  const isChromePhase = t >= 2.0 && t < 8.8;
-  const isSuccessPhase = t >= 33.1;
+  const isChromePhase = t >= 2.0 && t < 74.0;
+  const isCookiePhase = t >= 86.25 && t < 104.2;
+  const isSuccessPhase = t >= 142.0;
   const auraColor = isSuccessPhase
     ? "rgba(34, 197, 94, 0.30)"
-    : isChromePhase
-      ? "rgba(56, 189, 248, 0.24)"
-      : "rgba(229, 9, 20, 0.30)";
+    : isCookiePhase
+      ? "rgba(245, 158, 11, 0.24)"
+      : isChromePhase
+        ? "rgba(56, 189, 248, 0.24)"
+        : "rgba(229, 9, 20, 0.30)";
 
   const gx = 50 + Math.sin(t * 0.42) * 18;
   const gy = 48 + Math.cos(t * 0.3) * 14;
   const txPct = (0.5 - fx) * 100;
   const tyPct = (0.5 - fy) * 100;
-
-  // Specular glass sheen sweeping occasionally across phone bezel
   const bezelSheen = ((t * 28) % 240) - 60;
 
-  // Live success toast on final logged-in reveal
-  const toastIn = spring({
-    frame: Math.max(0, frame - Math.round(33.35 * FPS)),
+  // Live "Belum Login" info toast (38.0s - 42.5s)
+  const beforeToastIn = spring({
+    frame: Math.max(0, frame - Math.round(38.0 * FPS)),
     fps,
     config: { damping: 14, stiffness: 180 },
   });
-  const toastOut = interpolate(t, [36.7, 37.2], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const beforeToastOut = interpolate(t, [41.8, 42.4], [1, 0], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+
+  // Live success toast on final logged-in reveal (142.4s - 147.1s)
+  const toastIn = spring({
+    frame: Math.max(0, frame - Math.round(142.4 * FPS)),
+    fps,
+    config: { damping: 14, stiffness: 180 },
+  });
+  const toastOut = interpolate(t, [146.5, 147.1], [1, 0], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
 
   return (
     <AbsoluteFill
@@ -755,9 +761,15 @@ export const AndroidTutorialEdit: React.FC = () => {
 
       {/* Floating Ambient Studio Particles */}
       {PARTICLES.map((p) => {
-        const py = (p.y - t * p.speedY + 120) % 110 - 5;
+        const py = ((p.y - t * p.speedY + 360) % 110) - 5;
         const px = p.x + Math.sin(t * 0.8 + p.phase) * p.driftX;
-        const pColor = isSuccessPhase ? "74,222,128" : isChromePhase ? "56,189,248" : "255,77,90";
+        const pColor = isSuccessPhase
+          ? "74,222,128"
+          : isCookiePhase
+            ? "251,191,36"
+            : isChromePhase
+              ? "56,189,248"
+              : "255,77,90";
         return (
           <div
             key={p.id}
@@ -775,8 +787,8 @@ export const AndroidTutorialEdit: React.FC = () => {
         );
       })}
 
-      {/* Ambient Backlight Halo behind Phone (pure radial-gradient for fast crisp rendering) */}
-      {t >= 1.8 && t <= 37.6 && (
+      {/* Ambient Backlight Halo behind Phone */}
+      {t >= VIDEO_OFFSET - 0.2 && t <= VIDEO_END + 0.3 && (
         <div
           style={{
             position: "absolute",
@@ -786,18 +798,18 @@ export const AndroidTutorialEdit: React.FC = () => {
             height: 1520,
             marginLeft: -480,
             background: isSuccessPhase
-              ? "radial-gradient(ellipse at 50% 50%, rgba(34,197,94,0.30) 0%, rgba(34,197,94,0.10) 44%, transparent 72%)"
+              ? "radial-gradient(ellipse at 50% 50%, rgba(34,197,94,0.28) 0%, rgba(34,197,94,0.08) 44%, transparent 72%)"
               : isChromePhase
                 ? "radial-gradient(ellipse at 50% 50%, rgba(56,189,248,0.24) 0%, rgba(56,189,248,0.08) 44%, transparent 72%)"
-                : "radial-gradient(ellipse at 50% 50%, rgba(229,9,20,0.30) 0%, rgba(229,9,20,0.10) 44%, transparent 72%)",
+                : "radial-gradient(ellipse at 50% 50%, rgba(229,9,20,0.28) 0%, rgba(229,9,20,0.08) 44%, transparent 72%)",
             opacity: phoneEnter * phoneExit,
             pointerEvents: "none",
           }}
         />
       )}
 
-      {/* 3D Perspective Flagship Android Smartphone Mockup */}
-      {t >= 1.8 && t <= 37.6 && (
+      {/* 3D Perspective Flagship Android Smartphone Mockup — ZERO CENSORS, ZERO CUTS */}
+      {t >= VIDEO_OFFSET - 0.2 && t <= VIDEO_END + 0.3 && (
         <div
           style={{
             position: "absolute",
@@ -819,12 +831,11 @@ export const AndroidTutorialEdit: React.FC = () => {
               padding: 13,
               background: "linear-gradient(145deg, #474c61 0%, #1c1e29 38%, #12141c 62%, #393d4f 100%)",
               boxShadow:
-                "0 44px 110px rgba(0,0,0,0.86), 0 0 0 1.5px rgba(255,255,255,0.22), inset 0 1px 2px rgba(255,255,255,0.35)",
+                "0 28px 64px rgba(0,0,0,0.82), 0 0 0 1.5px rgba(255,255,255,0.22), inset 0 1px 2px rgba(255,255,255,0.35)",
               transform: `translateY(${(phoneY + floatY).toFixed(2)}px) scale(${phoneScale.toFixed(4)}) rotateY(${rotY.toFixed(2)}deg) rotateX(${rotX.toFixed(2)}deg)`,
-              transformStyle: "preserve-3d",
             }}
           >
-            {/* Realistic Side Hardware Buttons (Volume & Power) */}
+            {/* Side Hardware Buttons (Volume & Power) */}
             <div
               style={{
                 position: "absolute",
@@ -859,14 +870,13 @@ export const AndroidTutorialEdit: React.FC = () => {
                 background: "#0d0e13",
               }}
             >
-              {/* Zoomable & Pannable Screen Content (Video + Privacy Censors + Callouts + Ripples in exact lockstep!) */}
+              {/* Zoomable & Pannable Screen Content (100% Uncut & Uncensored) */}
               <div
                 style={{
                   width: "100%",
                   height: "100%",
                   transformOrigin: "50% 50%",
                   transform: `scale(${scale.toFixed(4)}) translate(${txPct.toFixed(3)}%, ${tyPct.toFixed(3)}%)`,
-                  willChange: "transform",
                 }}
               >
                 {CLIPS.map((c) => {
@@ -884,62 +894,6 @@ export const AndroidTutorialEdit: React.FC = () => {
                     </Sequence>
                   );
                 })}
-
-                {/* AIRTIGHT PRIVACY CENSORS (Chrome Search History + Google Email Banner + Tunnel URL) */}
-                {srcT !== null &&
-                  CENSORS.map((m) => {
-                    if (srcT < m.srcStart || srcT > m.srcEnd) return null;
-                    return (
-                      <div
-                        key={m.id}
-                        style={{
-                          position: "absolute",
-                          left: `${m.x * 100}%`,
-                          top: `${m.y * 100}%`,
-                          width: `${m.w * 100}%`,
-                          height: `${m.h * 100}%`,
-                          background: m.bg,
-                          borderRadius: m.borderRadius ?? 0,
-                          display: "flex",
-                          alignItems: m.pillUrl ? "center" : "flex-start",
-                          justifyContent: m.pillUrl ? "flex-start" : "center",
-                          paddingTop: m.label ? 84 : 0,
-                          paddingLeft: m.pillUrl ? 18 : 0,
-                          pointerEvents: "none",
-                        }}
-                      >
-                        {m.label && (
-                          <div
-                            style={{
-                              padding: "13px 26px",
-                              borderRadius: 999,
-                              background: "rgba(255,255,255,0.06)",
-                              border: "1px solid rgba(255,255,255,0.14)",
-                              color: "rgba(255,255,255,0.52)",
-                              fontSize: 19,
-                              fontWeight: 700,
-                              fontFamily: "'NunitoUI', 'Inter', system-ui, sans-serif",
-                            }}
-                          >
-                            🔒 {m.label}
-                          </div>
-                        )}
-                        {m.pillUrl && (
-                          <div
-                            style={{
-                              color: "rgba(255,255,255,0.88)",
-                              fontSize: 19,
-                              fontWeight: 600,
-                              fontFamily: "'NunitoUI', 'Inter', system-ui, sans-serif",
-                              letterSpacing: 0.2,
-                            }}
-                          >
-                            {m.pillUrl}
-                          </div>
-                        )}
-                      </div>
-                    );
-                  })}
 
                 {/* Interactive Highlight Boxes & Floating Action Callout Pills */}
                 {CALLOUTS.map((co) => {
@@ -971,7 +925,7 @@ export const AndroidTutorialEdit: React.FC = () => {
                           borderRadius: "50%",
                           border: `4px solid ${ringColor}`,
                           background: tp.accent ? "rgba(229,9,20,0.26)" : "rgba(255,255,255,0.2)",
-                          boxShadow: `0 0 22px ${ringColor}`,
+                          boxShadow: `0 0 18px ${ringColor}`,
                           transform: `scale(${rScale1.toFixed(3)})`,
                           opacity: op1,
                           pointerEvents: "none",
@@ -987,7 +941,7 @@ export const AndroidTutorialEdit: React.FC = () => {
                           marginLeft: -24,
                           marginTop: -24,
                           borderRadius: "50%",
-                          border: `2.5px solid #ffffff`,
+                          border: "2.5px solid #ffffff",
                           transform: `scale(${rScale2.toFixed(3)})`,
                           opacity: op2,
                           pointerEvents: "none",
@@ -1023,30 +977,45 @@ export const AndroidTutorialEdit: React.FC = () => {
                   width: "26%",
                   height: "100%",
                   background:
-                    "linear-gradient(108deg, transparent 0%, rgba(255,255,255,0.06) 50%, transparent 100%)",
+                    "linear-gradient(108deg, transparent 0%, rgba(255,255,255,0.055) 50%, transparent 100%)",
                   transform: "skewX(-18deg)",
                   pointerEvents: "none",
                 }}
               />
-
-              {/* Snappy Cut Transition Light Sweep */}
-              {cutSweep > 0 && (
-                <AbsoluteFill
-                  style={{
-                    background:
-                      "linear-gradient(135deg, rgba(229,9,20,0.22) 0%, rgba(12,13,20,0.55) 55%, rgba(255,255,255,0.14) 100%)",
-                    opacity: cutSweep * 0.72,
-                    pointerEvents: "none",
-                  }}
-                />
-              )}
             </div>
           </div>
         </div>
       )}
 
+      {/* Subtle "Belum Login" Proof Toast (Step 01) */}
+      {t >= 38.0 && t <= 42.5 && (
+        <div
+          style={{
+            position: "absolute",
+            left: "50%",
+            bottom: 162,
+            transform: `translate(-50%, ${interpolate(beforeToastIn, [0, 1], [30, 0])}px) scale(${0.88 + 0.12 * beforeToastIn})`,
+            opacity: beforeToastIn * beforeToastOut,
+            padding: "13px 28px",
+            borderRadius: 999,
+            background: "linear-gradient(135deg, rgba(15,23,42,0.95), rgba(30,41,59,0.95))",
+            border: "2px solid rgba(56,189,248,0.65)",
+            boxShadow: "0 12px 28px rgba(0,0,0,0.6)",
+            color: "#e0f2fe",
+            fontSize: 23,
+            fontWeight: 900,
+            letterSpacing: 0.4,
+            whiteSpace: "nowrap",
+            fontFamily: "'NunitoUI', 'Inter', system-ui, sans-serif",
+            zIndex: 15,
+          }}
+        >
+          ℹ️ BELUM LOGIN — LANJUT BUKA CHROME
+        </div>
+      )}
+
       {/* Live Celebratory Success Toast on Final Reveal */}
-      {t >= 33.35 && t <= 37.25 && (
+      {t >= 142.4 && t <= 147.2 && (
         <div
           style={{
             position: "absolute",
@@ -1058,7 +1027,7 @@ export const AndroidTutorialEdit: React.FC = () => {
             borderRadius: 999,
             background: "linear-gradient(135deg, rgba(21,128,61,0.96), rgba(34,197,94,0.96))",
             border: "2px solid rgba(187,247,208,0.7)",
-            boxShadow: "0 16px 40px rgba(0,0,0,0.65), 0 0 30px rgba(34,197,94,0.55)",
+            boxShadow: "0 14px 32px rgba(0,0,0,0.6), 0 0 24px rgba(34,197,94,0.48)",
             color: "#ffffff",
             fontSize: 25,
             fontWeight: 900,
@@ -1076,19 +1045,19 @@ export const AndroidTutorialEdit: React.FC = () => {
       <StepHeader t={t} />
 
       {/* Bottom Segmented 6-Step Progress Bar */}
-      {t >= 2.0 && t <= 37.3 && <SegmentedProgress t={t} />}
+      {t >= VIDEO_OFFSET && t <= VIDEO_END && <SegmentedProgress t={t} />}
 
       {/* Kinetic Intro Card (0.0s - 2.1s) */}
       <Sequence from={0} durationInFrames={63}>
         <IntroCard />
       </Sequence>
 
-      {/* Celebratory Outro Card (37.2s - 39.5s) */}
-      <Sequence from={Math.round(37.2 * FPS)} durationInFrames={TOTAL_FRAMES - Math.round(37.2 * FPS)}>
+      {/* Celebratory Outro Card (147.2s - 149.5s) */}
+      <Sequence from={Math.round(147.2 * FPS)} durationInFrames={TOTAL_FRAMES - Math.round(147.2 * FPS)}>
         <OutroCard />
       </Sequence>
 
-      {/* Frame-synced Real Mobile SFX + Modern Groove BGM */}
+      {/* Frame-synced Multi-Source Real Android SFX + Modern Groove BGM */}
       {!props.muteAudio && <Audio src={staticFile("android-edit/audio/android_edit_sfx.mp3")} />}
     </AbsoluteFill>
   );
